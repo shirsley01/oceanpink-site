@@ -13,6 +13,34 @@
     )
 
   // =========================================================
+  // RGPD — CONSENTIMENTO PARA PROMOÇÕES
+  // Enquanto não existir um campo próprio na base de dados,
+  // o consentimento (opcional) fica registado nas observações
+  // da marcação, com a data em que foi dado.
+  // =========================================================
+
+  function getClientNotesPayload() {
+    const notes =
+      el.notes.value.trim()
+
+    const marketing =
+      el.marketing &&
+      el.marketing.checked
+
+    const consentLine =
+      marketing
+        ? `[RGPD] Aceita receber promoções e novidades da Ocean Pink por WhatsApp (consentimento dado a ${new Date().toLocaleDateString('pt-PT')}).`
+        : ''
+
+    return (
+      [notes, consentLine]
+        .filter(Boolean)
+        .join('\n\n') ||
+      null
+    )
+  }
+
+  // =========================================================
   // ESTADO
   // =========================================================
 
@@ -126,6 +154,11 @@
     notes:
       document.getElementById(
         'client-notes'
+      ),
+
+    marketing:
+      document.getElementById(
+        'client-marketing'
       ),
 
     confirm:
@@ -4615,8 +4648,7 @@ if (
             groupsPayload,
 
           p_notes_client:
-            el.notes.value.trim() ||
-            null,
+            getClientNotesPayload(),
         }
       )
 
@@ -4784,8 +4816,7 @@ if (
           .slot_start,
 
       p_notes_client:
-        el.notes.value.trim() ||
-        null,
+        getClientNotesPayload(),
 
       p_option_selections:
         getOptionSelectionsPayload(),

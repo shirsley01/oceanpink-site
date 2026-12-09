@@ -19,7 +19,7 @@
     <!-- Font Awesome -->
     <link
         rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        href="vendor/fontawesome/css/all.min.css"
     >
     <!-- Dados estruturados Schema.org - Ocean Pink Nail Bar -->
 <script type="application/ld+json">
@@ -728,15 +728,48 @@
                 </div>
 
 
-                <div class="map-embed">
+                <!-- O mapa do Google só é carregado com consentimento (consent.js) -->
+                <div
+                    class="map-embed consent-embed"
+                    data-embed-src="https://www.google.com/maps?q=Rua%20da%20Estrada%20Nova%2053,%204710-057%20Braga&output=embed"
+                    data-embed-title="Localização do Ocean Pink Nail Bar"
+                >
 
-                    <iframe
-                        src="https://www.google.com/maps?q=Rua%20da%20Estrada%20Nova%2053,%204710-057%20Braga&output=embed"
-                        title="Localização do Ocean Pink Nail Bar"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        allowfullscreen
-                    ></iframe>
+                    <div class="consent-embed-placeholder">
+
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+
+                        <h3>
+                            Rua da Estrada Nova 53, Braga
+                        </h3>
+
+                        <p>
+                            O mapa é fornecido pelo Google Maps, que pode colocar cookies
+                            no seu navegador. Só o mostramos com a sua autorização.
+                        </p>
+
+                        <div class="consent-embed-actions">
+
+                            <button
+                                type="button"
+                                class="cookie-button"
+                                data-consent-enable="external"
+                            >
+                                Mostrar mapa
+                            </button>
+
+                            <a
+                                href="https://maps.app.goo.gl/u84KjJR1pFZMVuHY6"
+                                class="cookie-button cookie-button-outline"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Abrir no Google Maps
+                            </a>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
@@ -905,6 +938,13 @@
                     Ocean Pink Nail Bar.
                     Todos os direitos reservados.
                 </p>
+
+                <nav class="footer-legal" aria-label="Informação legal">
+                    <a href="politica-privacidade.html">Política de Privacidade</a>
+                    <a href="politica-cookies.html">Política de Cookies</a>
+                    <button type="button" data-cookie-settings>Definições de cookies</button>
+                </nav>
+
                 
 
 
@@ -955,6 +995,7 @@
     <!-- JavaScript -->
 
     <script src="script.js"></script>
+    <script src="consent.js"></script>
 
 
 </body>

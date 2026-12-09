@@ -140,7 +140,7 @@
 
     <link
         rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        href="vendor/fontawesome/css/all.min.css"
     >
 
     <meta property="og:image" content="https://www.oceanpink.pt/images/partilha-oceanpink.jpg">
@@ -431,7 +431,7 @@
                             </h2>
 
                             <p>
-                                Usaremos estes dados apenas para gerir a sua marcação.
+                                Usaremos estes dados para gerir a sua marcação e enviar-lhe lembretes.
                             </p>
 
                         </div>
@@ -502,6 +502,32 @@
                         ></textarea>
 
                     </label>
+
+
+                    <!-- RGPD: consentimento opcional para promoções -->
+                    <label class="public-consent-check">
+
+                        <input
+                            id="client-marketing"
+                            type="checkbox"
+                        >
+
+                        <span>
+                            Quero receber promoções e novidades da Ocean Pink por WhatsApp.
+                            <small>Opcional. Pode cancelar a qualquer momento.</small>
+                        </span>
+
+                    </label>
+
+
+                    <p class="public-privacy-note">
+                        A Ocean Pink trata os seus dados para gerir a marcação e enviar
+                        lembretes por WhatsApp. A profissional que a vai atender tem acesso
+                        aos dados da sua marcação. Guardamos os dados durante 2 anos após
+                        a última marcação. Saiba mais, incluindo os seus direitos, na nossa
+                        <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
+                        Evite incluir nas observações dados de saúde que não sejam necessários.
+                    </p>
 
                 </section>
 
@@ -687,6 +713,13 @@
                 Todos os direitos reservados.
             </p>
 
+                <nav class="footer-legal" aria-label="Informação legal">
+                    <a href="politica-privacidade.html">Política de Privacidade</a>
+                    <a href="politica-cookies.html">Política de Cookies</a>
+                    <button type="button" data-cookie-settings>Definições de cookies</button>
+                </nav>
+
+
         </div>
 
     </div>
@@ -694,9 +727,10 @@
 </footer>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="vendor/supabase/supabase.js"></script>
 <script src="script.js"></script>
 <script src="booking.js"></script>
+    <script src="consent.js"></script>
 
 </body>
 </html>

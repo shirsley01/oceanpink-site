@@ -26,4 +26,14 @@
         <loc>https://www.oceanpink.pt/contacto.html</loc>
     </url>
 
+    <!-- Política de Privacidade -->
+    <url>
+        <loc>https://www.oceanpink.pt/politica-privacidade.html</loc>
+    </url>
+
+    <!-- Política de Cookies -->
+    <url>
+        <loc>https://www.oceanpink.pt/politica-cookies.html</loc>
+    </url>
+
 </urlset>
