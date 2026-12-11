@@ -492,6 +492,45 @@
                     </label>
 
 
+                    <!-- Aniversário: só aparece a quem ainda não o indicou -->
+                    <div
+                        id="client-birthday-field"
+                        class="public-field public-birthday-field"
+                        hidden
+                    >
+
+                        <span>
+                            Aniversário
+                            <small>
+                                opcional
+                            </small>
+                        </span>
+
+                        <small class="public-birthday-hint">
+                            Para receber uma surpresa no seu aniversário 🎂
+                        </small>
+
+                        <div class="public-birthday-selects">
+
+                            <select
+                                id="client-birthday-day"
+                                aria-label="Dia do aniversário"
+                            >
+                                <option value="">Dia</option>
+                            </select>
+
+                            <select
+                                id="client-birthday-month"
+                                aria-label="Mês do aniversário"
+                            >
+                                <option value="">Mês</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
                     <label class="public-field">
 
                         Observações

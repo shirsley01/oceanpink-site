@@ -1012,3 +1012,39 @@
     color: var(--pink-dark);
     text-decoration: underline;
 }
+
+/* Aniversário (opcional) */
+.public-birthday-field {
+    margin-top: 14px;
+}
+
+.public-birthday-field[hidden] {
+    display: none;
+}
+
+.public-birthday-hint {
+    margin-top: -3px;
+}
+
+.public-birthday-selects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 10px;
+    max-width: 360px;
+}
+
+.public-birthday-selects select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    padding: 12px 13px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+    outline: none;
+}
+
+.public-birthday-selects select:focus {
+    border-color: var(--pink-medium);
+}

@@ -41,6 +41,197 @@
   }
 
   // =========================================================
+  // ANIVERSÁRIO (dia e mês, opcional)
+  // Só aparece a quem ainda não o indicou. Fica guardado
+  // na ficha da cliente depois de a marcação ser criada.
+  // =========================================================
+
+  const BIRTHDAY_MONTHS = [
+    'Janeiro', 'Fevereiro', 'Março', 'Abril',
+    'Maio', 'Junho', 'Julho', 'Agosto',
+    'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+  ]
+
+  const BIRTHDAY_MAX_DAYS = [
+    31, 29, 31, 30, 31, 30,
+    31, 31, 30, 31, 30, 31,
+  ]
+
+  let birthdayCheckedPhone = null
+  let birthdayCheckTimer = null
+
+  function setupBirthdayField() {
+    if (
+      !el.birthdayField ||
+      !el.birthdayDay ||
+      !el.birthdayMonth
+    ) {
+      return
+    }
+
+    for (let day = 1; day <= 31; day++) {
+      el.birthdayDay.add(
+        new Option(String(day), String(day))
+      )
+    }
+
+    BIRTHDAY_MONTHS.forEach(
+      (name, index) => {
+        el.birthdayMonth.add(
+          new Option(name, String(index + 1))
+        )
+      }
+    )
+
+    el.phone.addEventListener(
+      'input',
+      scheduleBirthdayCheck
+    )
+
+    el.phone.addEventListener(
+      'blur',
+      checkBirthdayNeeded
+    )
+  }
+
+  function scheduleBirthdayCheck() {
+    clearTimeout(birthdayCheckTimer)
+
+    birthdayCheckTimer =
+      setTimeout(
+        checkBirthdayNeeded,
+        500
+      )
+  }
+
+  async function checkBirthdayNeeded() {
+    if (!el.birthdayField) {
+      return
+    }
+
+    const phone =
+      normalizePhone(
+        el.phone.value
+      )
+
+    if (
+      !/^\+[1-9][0-9]{7,14}$/.test(
+        phone
+      )
+    ) {
+      birthdayCheckedPhone = null
+      el.birthdayField.hidden = true
+      return
+    }
+
+    if (phone === birthdayCheckedPhone) {
+      return
+    }
+
+    birthdayCheckedPhone = phone
+
+    try {
+      const {
+        data,
+        error,
+      } = await client.rpc(
+        'public_client_needs_birthday',
+        {
+          p_phone_e164: phone,
+        }
+      )
+
+      // O número mudou entretanto
+      if (phone !== birthdayCheckedPhone) {
+        return
+      }
+
+      el.birthdayField.hidden =
+        Boolean(error) ||
+        data !== true
+    } catch (err) {
+      el.birthdayField.hidden = true
+    }
+  }
+
+  function getBirthdaySelection() {
+    if (
+      !el.birthdayField ||
+      el.birthdayField.hidden
+    ) {
+      return null
+    }
+
+    const day =
+      Number(el.birthdayDay.value)
+
+    const month =
+      Number(el.birthdayMonth.value)
+
+    if (!day && !month) {
+      return null
+    }
+
+    return { day, month }
+  }
+
+  function getBirthdayError() {
+    const birthday =
+      getBirthdaySelection()
+
+    if (!birthday) {
+      return ''
+    }
+
+    if (
+      !birthday.day ||
+      !birthday.month ||
+      birthday.day >
+        BIRTHDAY_MAX_DAYS[birthday.month - 1]
+    ) {
+      return 'Indique um dia e mês de aniversário válidos, ou deixe os dois em branco.'
+    }
+
+    return ''
+  }
+
+  async function saveClientBirthday(phone) {
+    const birthday =
+      getBirthdaySelection()
+
+    if (
+      !birthday ||
+      getBirthdayError()
+    ) {
+      return
+    }
+
+    try {
+      const { error } =
+        await client.rpc(
+          'public_set_client_birthday',
+          {
+            p_phone_e164: phone,
+            p_day: birthday.day,
+            p_month: birthday.month,
+          }
+        )
+
+      if (error) {
+        console.error(
+          'Erro ao guardar aniversário:',
+          error
+        )
+      }
+    } catch (err) {
+      console.error(
+        'Erro ao guardar aniversário:',
+        err
+      )
+    }
+  }
+
+  // =========================================================
   // ESTADO
   // =========================================================
 
@@ -161,6 +352,21 @@
         'client-marketing'
       ),
 
+    birthdayField:
+      document.getElementById(
+        'client-birthday-field'
+      ),
+
+    birthdayDay:
+      document.getElementById(
+        'client-birthday-day'
+      ),
+
+    birthdayMonth:
+      document.getElementById(
+        'client-birthday-month'
+      ),
+
     confirm:
       document.getElementById(
         'confirm-booking'
@@ -245,6 +451,7 @@ summaryDiscount:
 
     bindEvents()
     setupMobileBookingBar()
+    setupBirthdayField()
 
     // Verificar se estamos em:
     // oceanpink.pt/gabriela
@@ -4530,6 +4737,15 @@ if (
       )
     }
 
+    const birthdayError =
+      getBirthdayError()
+
+    if (birthdayError) {
+      return showError(
+        birthdayError
+      )
+    }
+
     if (
       !state.selectedServices.length
     ) {
@@ -4693,6 +4909,10 @@ if (
       const result =
         data?.[0] ||
         null
+
+      await saveClientBirthday(
+        normalizedPhone
+      )
 
       el.app.style.display =
         'none'
@@ -4912,6 +5132,10 @@ if (
         )?.display_name ||
         'Profissional'
     }
+
+    await saveClientBirthday(
+      normalizedPhone
+    )
 
     el.app.style.display =
       'none'
